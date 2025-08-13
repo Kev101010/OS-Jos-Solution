@@ -1,0 +1,24 @@
+Kevin Ng
+Lab 2 Write Up
+
+1. x should be of type uintptr_t, this is because all memory references are interpreted as virtual addresses, including pointers in C.
+this should allow us to access value without derefrencing in JOS. 
+
+2. Looking at calls to boot_map_region at the completion of LAB2 we've done the following:
+- We have mapped the following 
+
+Entry | Base Virtual Address | Contents
+1023 - 960 | 0xfffff000 - 0xf0000000 | REMAPPED PHYSICAL MEMORY
+960 - 959 | 0xf0000000 - efff8000 | Kernel Stack
+957 - 956 | ef400000 - ef000000 | Pages
+
+3. We have set permission bits on the addresses for the pages that specify that if there is user access to certain
+areas of virtual memory. In order to freely access pages that are kernel memory you would have to do a context switchfrom user to kernel. Otherwise, user applications can use systemcalls to access otherwise restricted memory.
+
+4. By my guess, it would be total remapped physical memory that we've mapped. This value is equal to 2^32 - KERNBAS
+
+5. If were to use the maximum amount of memory we would need more page directories and entires, this also means that the computer cache may be bigger to track pages that are currently in use. Currently virtual memory consists of the stack, and protected pages 
+
+6. The reason EIP stays as a low number before running above KERNBASE is because it resets the stack first. Nukes the base pointer and sets esp to bootstacktop, which completes the transition. 
+
+Note that bootstack size is equal to KSTKSIZE, aka the virtual addrss of the Kernel stack we mapped in virtual memory.  

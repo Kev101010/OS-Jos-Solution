@@ -1,0 +1,86 @@
+Kevin Ng
+Date: 10/13/2023
+Class: OS2
+Answers:
+1. Line 77 in boot.asm (ljmp) "protected mode" 
+2. Last instruction of bootloader is @ 7d61: call *0x10018
+   First instruction of kernel is @ 0x10000c: movw $0x1234,0x472 
+3. The first instruction of the kernel is located in extended memory 
+4. After reading the 1st page it grabs e_phnum which specifies the number of program header tables.
+   This number is used to specify the number of times the for loop iterates. 
+5. line 1: 
+	a: address of first element in array, 
+	b: address of location of 16 bytes allocated on heap. 
+	c: Null pointer 
+   line 6:
+	a: same as before
+	b: address of second element in array (4 byte difference or 32 bits (size of Int))
+	c: address of a + size of char (1 byte), one byte difference. 
+6. line 2:
+	a[0] = we set pointer c to address of first element and assign the value 200.
+	a[1],a[2],a[3] = For loop with elements of array
+   line 3: 
+ 	a[0] = same
+	a[1],a[2],a[3] = We use different ways of accessing elements in array with pointer c to assign values
+   line 4: 
+	a[1] is accessed via c + 1 which is interpreted as the next memory space after a[0] and is assigned 400
+7.
+   line 5: 
+	a[1] because a character is of size 1 bytes, this means that when we assign 500 after the first byte of the
+	previous value 400, this leaves us with binary values of 500 shifter 1 byte upwards on top of 400
+	giving us 128144.
+	a[2] because an integer such as 500 is 32 bits or 4 bytes, the bottom byte of 301 is overwritten by 0s, 
+	leaving the value 256.
+8. Data is loaded from physical memory into the 0x100000 memory space by the boot loader
+9. The Kernel, which is loaded at the 0x100000 
+10. After removing movl %eax, %cr0, the first instruction that fails is "jmp *%eax", because we're trying
+to jump to an area in memory that doesn't 'exist' in physical memory.  
+11. printf.c takes cputchar(ch) from console.c. This is the function that helps process characters and prints 
+them to our screen as well. 
+12. The code is used for wrapping lines of text that extend off the 'edge' of the screen. Memmove copies characters
+still in the buffer and moves them to the next line, the code then replaces the original buffer space with blank ' 's.
+13. fmt points to the string in memory. ap points the list of extra arguments (x, y, z).
+14. Execution order:
+    (1) vcprintf("x &d, y %x, z *d\n", "\001")
+    (2) cons_putc(120) 
+    (3) cons_putc(32)
+    (4) va_arg: before: "\001", after "\003"
+    (5) cons_putc(49)
+    (6) cons_putc(44)
+    (7) cons_putc(32)
+    (8) cons_putc(121)
+    (9) cons_putc(32)
+    (10) va_arg: before: "\003", after: "\004"  
+    (11) cons_putc(51) 
+    (12) cons_putc(44)
+    (13) cons_putc(32) 
+    (14) cons_putc(122)
+    (15) cons_putc(32)
+    (16) va_argL: before: "\004", after: "" 
+    (17) cons_putc(52)   
+    (18) cons_purc(10) 
+  	
+15. We get "He11o World", ello is 57616 converted to hexadecimal, r = 72 , l = 6C, d = 64. Little endian.
+    Execution order:
+    (1) vcprintf("H&x Wo%s", 0xf010ffd4) 
+    (2) cons_purc(72) 
+    (3) va_arg: before: 0xf010ffd4, after: 0xf010ffd8 
+    (4) cons_purc(101) 
+    (5) cons_purc(49) 
+    (6) cons_purc(49) 
+    (7) cons_purc(48) 
+    (8) cons_purc(32)
+    (9) cons_purc(87) 
+    (10) cons_purc(111)
+    (11) va_arg: before: 0xf010ffd8, after: 0xf010ffdc  
+    (12) cons_purc(114) 
+    (13) cons_purc(108) 
+    (14) cons_purc(100)
+16. i would be 0x726c64, but the #57616 would not have to be changed however.
+17. a garbage value. This is because the ap pointer points to the next argument in the va_arg list. Since there is no 2nd argument, the next int printed out is a garbage value based on what is present at the address.
+18. We would have to find the length of the arg list, let's say n, and set the ap pointer to,pa = pa - (n * sizeof(args)), which will allow va_arg to iterate forward in memory normally, 
+19. At each level there are 4 32-bit words pushed onto the stack. 
+	1. arg value moved into (%esp), this is typically equal to ebx-1 due to the lea instruction.  
+	2. return address from call instruction
+	3. ebp: previous function stack bp  
+        4. ebx: holds address of arg value input into function  

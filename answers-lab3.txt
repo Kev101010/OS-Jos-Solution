@@ -1,0 +1,14 @@
+Name: Kevin Ng
+Lab 3 Answers
+
+1. One possible issue that could arise with not having multiple handler functions is that inability to properly handle interrupt/exceptions with ERR codes.
+
+Another issue that would arise has to do with the way kernel protection works. The IDT ensures that kernel can only be accessed at well-defined entry points in the kernel. Moreover, these entry points only take an optional ERR_code as 
+an argument. Unique trap handlers have different entry points in kernel.
+
+2. I did not have to edit the code. The reasonthis raises the general protection exception is because softint tries to execute INT 14 when the CPL is greater than the DPL (meaning it doesn't have the ability to access that interrupt 
+vector). My guess is that if this could actually run $14 vector it would cause a fatal error, because the Page Fault Exception requests an errcode which is vital to its handling, this is provided by the processor. 
+
+3. This is because the SETGATE macro takes DPL as an argument. Either 0 (kernel) or 3(user). It is required to set DPL to 3 in order of the user to use the "panic" function for debugging as expected.
+
+4. It's important that users can't call all interrupts. (should only have access to interrupts it has permissions for, specified by the IDT, other interrupts are simply available to the kernel and have to be accessed differently).  

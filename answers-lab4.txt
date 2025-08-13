@@ -1,0 +1,13 @@
+Name: Kevin Ng
+
+Date: 12/8/2023
+
+1. MPBOOTPHYS is used to get the physical address of MPENTRY_PADDR, because it's compiled and linked to run above KERNBASE, this allows APs to get access code typically not accessible in real mode. On the other hand, the boot loader is linked at 0x7c00 which is addressable above KERNBASE. If it was omitted, the APs would try to load code somewhere that isn't addressible in real mode.  
+
+2. For trap handeling, the trapframe is pushed onto the kernel stack. So if one kernel stack is shared between all CPUs, then one CPU may push a trapframe while another CPU is handeling another trapframe, and pop the most recent one instead of the trapframe is was just handeling. 
+
+3. The address space of all environments is identical from UTOP to UVPT + kernel address soace. The virtual address e will always be the same between address switching. 
+
+4. Old registers are saved so evnironments can resume execution where they left off before the context switch. They are saved in env_tf and pushed onto stack in the event of sys_yield() in the trap handler. 
+
+DIDN'T FINISH LAB CAUSE I NEED TO WORK ON MY OTHER STUFF :(((((
